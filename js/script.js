@@ -321,8 +321,12 @@ function renderTransactionList(transactions) {
     categorySpan.className = 'tx-category';
     categorySpan.textContent = transaction.category;
 
-    infoDiv.appendChild(nameSpan);
-    infoDiv.appendChild(categorySpan);
+    const titleWrapper = document.createElement('div');
+    titleWrapper.className = 'tx-title';
+    titleWrapper.appendChild(nameSpan);
+    titleWrapper.appendChild(categorySpan);
+
+    infoDiv.appendChild(titleWrapper);
 
     // Right side: amount + (optional badge) + delete button
     const actionsDiv = document.createElement('div');

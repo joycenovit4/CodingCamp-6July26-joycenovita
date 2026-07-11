@@ -388,6 +388,44 @@ box-shadow:
   background-color: #f5f6fa;
 }
 
+/* Transaction content */
+.tx-info{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex:1;
+    min-width:0;
+}
+
+.tx-title{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.tx-name{
+    font-weight:500;
+}
+
+.tx-category{
+    display:inline-flex;
+    align-items:center;
+    padding:2px 8px;
+    border-radius:999px;
+    background:#eef5ff;
+    color:#108EE9;
+    font-size:.72rem;
+    font-weight:600;
+}
+
+.tx-actions{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-shrink:0;
+}
+
 /* Income row — left accent */
 #transaction-list li.income {
   border-left: 4px solid var(--color-income);
@@ -427,6 +465,7 @@ box-shadow:
   transition: background-color 0.15s ease, color 0.15s ease;
   line-height: 1.4;
   white-space: nowrap;
+  margin-left:8px;
 }
 
 .delete-btn:hover {
@@ -509,6 +548,33 @@ box-shadow:
     padding: var(--space-sm);
     gap: var(--space-sm);
   }
+}
+
+@media (max-width: 480px){
+
+  #transaction-list li{
+    flex-direction: column;
+    align-items: flex-start;
+    gap:10px;
+  }
+
+  .tx-info{
+    width:100%;
+  }
+
+  .tx-actions{
+    width:100%;
+    justify-content: space-between;
+  }
+
+  .tx-amount{
+    font-weight:600;
+  }
+
+  .delete-btn{
+    margin-left:0;
+  }
+
 }
 
 
@@ -769,4 +835,9 @@ body.dark .high-spending-badge {
   background-color: #3b1f1f;
   color: #fca5a5;
   border-color: #7f1d1d;
+}
+
+body.dark .tx-category{
+    background:#253553;
+    color:#8ec5ff;
 }
