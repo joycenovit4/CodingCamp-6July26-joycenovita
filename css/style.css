@@ -1,0 +1,772 @@
+/* =============================================================
+   Expense & Budget Visualizer — Stylesheet
+   Design: DANA-inspired modern Indonesian fintech
+   Approach: Mobile-first, no gradients, no glassmorphism
+   ============================================================= */
+
+
+/* -------------------------------------------------------------
+   1. CSS Custom Properties (Design Tokens)
+   ------------------------------------------------------------- */
+:root {
+  /* Brand colors */
+  --color-primary:          #1a73e8;
+  --color-primary-hover:    #1558b0;
+
+  /* Transaction colors */
+  --color-income:           #27ae60;
+  --color-expense:          #e74c3c;
+
+  /* Balance indicator colors */
+  --color-positive-balance: #27ae60;
+  --color-negative-balance: #e74c3c;
+
+  /* Backgrounds */
+  --color-bg:               #f0f2f5;
+  --color-card:             #ffffff;
+
+  /* Text */
+  --color-text-primary:     #1a1a2e;
+  --color-text-secondary:   #6b7280;
+  --color-text-muted:       #9ca3af;
+
+  /* Borders */
+  --color-border:           #e0e0e0;
+  --color-border-focus:     var(--color-primary);
+
+  /* Semantic feedback */
+  --color-error:            #e74c3c;
+  --color-error-bg:         #fef2f2;
+
+  /* Card */
+  --card-radius:            14px;
+  --card-shadow:            0 2px 8px rgba(0, 0, 0, 0.08);
+  --card-padding:           20px;
+
+  /* Inputs */
+  --input-radius:           8px;
+  --input-padding:          10px 14px;
+
+  /* Spacing scale */
+  --space-xs:               4px;
+  --space-sm:               8px;
+  --space-md:               16px;
+  --space-lg:               24px;
+  --space-xl:               32px;
+
+  /* Typography */
+  --font-stack: "Inter", sans-serif;
+  --font-size-base:         16px;
+  --font-size-sm:           13px;
+  --font-size-lg:           18px;
+  --font-size-balance:      2.6rem;
+}
+
+
+/* -------------------------------------------------------------
+   2. Reset & Base
+   ------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--font-size-base);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-stack);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+
+/* -------------------------------------------------------------
+   3. Header
+   ------------------------------------------------------------- */
+header {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  text-align: center;
+  padding: var(--space-md) var(--space-lg);
+  /* Subtle bottom shadow to lift header above content */
+  box-shadow: 0 2px 6px rgba(26, 115, 232, 0.3);
+}
+
+header h1 {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+header .subtitle{
+    margin-top:6px;
+    font-size:.95rem;
+    opacity:.9;
+    font-weight:400;
+}
+
+
+/* -------------------------------------------------------------
+   4. Layout — Mobile-first (single column)
+   Task 2.1 — Requirement 7.1, 7.2
+   ------------------------------------------------------------- */
+
+/* Main wrapper: vertical stack on mobile */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Both panels stack vertically on mobile */
+.left-panel,
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+  min-width: 0; /* prevent overflow in grid later */
+}
+
+
+/* -------------------------------------------------------------
+   5. Card — shared style for all content sections
+   ------------------------------------------------------------- */
+#balance-section,
+#form-section,
+#chart-section,
+.right-panel {
+    background-color: var(--color-card);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    padding: var(--card-padding);
+    transition:
+    transform .2s ease,
+    box-shadow .2s ease;
+}
+
+#balance-section:hover,
+#form-section:hover,
+#chart-section:hover,
+.right-panel:hover{
+
+transform:translateY(-2px);
+
+box-shadow:
+0 6px 18px rgba(0,0,0,.08);
+}
+
+/* Section headings inside cards */
+#balance-section h2,
+#form-section h2,
+#chart-section h2,
+.right-panel h2 {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 2px solid var(--color-bg);
+}
+
+
+/* -------------------------------------------------------------
+   6. Balance Section
+   ------------------------------------------------------------- */
+#balance-section {
+  text-align: center;
+}
+
+/* Large balance figure */
+#balance {
+  font-size: var(--font-size-balance);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--color-text-primary);
+  transition: color 0.2s ease;
+}
+
+/* JS adds .positive / .negative to #balance */
+#balance.positive {
+  color: var(--color-positive-balance);
+}
+
+#balance.negative {
+  color: var(--color-negative-balance);
+}
+
+
+/* -------------------------------------------------------------
+   7. Form Section
+   ------------------------------------------------------------- */
+#transaction-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* Labels */
+#transaction-form label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-top: var(--space-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* First label needs no top margin */
+#transaction-form label:first-of-type {
+  margin-top: 0;
+}
+
+/* Text input, number input, select — shared */
+#item-name,
+#amount,
+#category {
+  width: 100%;
+  padding: var(--input-padding);
+  border: 1px solid var(--color-border);
+  border-radius: var(--input-radius);
+  font-family: var(--font-stack);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  background-color: #fafafa;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+}
+
+/* Select — restore chevron (removed by appearance:none) */
+#category {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+/* Focus state */
+#item-name:focus,
+#amount:focus,
+#category:focus {
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+  background-color: #ffffff;
+}
+
+/* Placeholder text */
+#item-name::placeholder,
+#amount::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* Remove number input spin arrows (cosmetic) */
+#amount::-webkit-inner-spin-button,
+#amount::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+#amount[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Error spans */
+.error {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+  min-height: 18px; /* reserve space to avoid layout shift */
+  padding-top: 2px;
+}
+
+/* Submit button */
+#transaction-form button[type="submit"] {
+  width: 100%;
+  margin-top: var(--space-md);
+  padding: 12px var(--space-md);
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-family: var(--font-stack);
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  border: none;
+  border-radius: var(--input-radius);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  letter-spacing: 0.02em;
+}
+
+#transaction-form button[type="submit"]:hover {
+  background-color: var(--color-primary-hover);
+  box-shadow: 0 6px 16px rgba(16,142,233,.25);
+}
+
+#transaction-form button[type="submit"]:active {
+  transform: scale(0.98);
+}
+
+#transaction-form button[type="submit"]:focus-visible {
+  outline: 3px solid rgba(26, 115, 232, 0.4);
+  outline-offset: 2px;
+}
+
+
+/* -------------------------------------------------------------
+   8. Chart Section
+   ------------------------------------------------------------- */
+#chart-section canvas {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+#chart-placeholder {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  padding: var(--space-lg) 0;
+}
+
+
+/* -------------------------------------------------------------
+   9. Transaction History List
+   ------------------------------------------------------------- */
+
+/* The card wrapper (.right-panel) is styled in section 5.
+   Style the inner <ul> and <li> elements here. */
+
+#transaction-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+#transaction-list::-webkit-scrollbar{
+    width:6px;
+}
+
+#transaction-list::-webkit-scrollbar-thumb{
+    background:#cfd8dc;
+    border-radius:20px;
+}
+
+/* Each transaction row */
+#transaction-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 12px var(--space-md);
+  border-radius: 10px;
+  background-color: #fafafa;
+  border: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+  transition: background-color 0.15s ease;
+}
+
+#transaction-list li:hover {
+  background-color: #f5f6fa;
+}
+
+/* Income row — left accent */
+#transaction-list li.income {
+  border-left: 4px solid var(--color-income);
+}
+
+/* Expense row — left accent */
+#transaction-list li.expense {
+  border-left: 4px solid var(--color-expense);
+}
+
+/* Empty state placeholder item */
+#empty-message {
+  color: var(--color-text-muted);
+  text-align: center;
+  border: none;
+  background-color: transparent;
+  padding: var(--space-lg) 0;
+  font-style: italic;
+  justify-content: center;
+}
+
+#empty-message:hover {
+  background-color: transparent;
+}
+
+/* Delete button inside each list item */
+.delete-btn {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  background-color: transparent;
+  color: var(--color-expense);
+  border: 1px solid var(--color-expense);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.delete-btn:hover {
+  background-color: var(--color-expense);
+  color: #ffffff;
+}
+
+.delete-btn:focus-visible {
+  outline: 2px solid var(--color-expense);
+  outline-offset: 2px;
+}
+
+
+/* -------------------------------------------------------------
+   10. Utility Classes
+   ------------------------------------------------------------- */
+
+/* Hide element completely — used by JS for chart placeholder */
+.hidden {
+  display: none !important;
+}
+
+
+/* -------------------------------------------------------------
+   11. Responsive — Two-column layout
+   Task 2.2 — Requirement 7.1, 7.3
+   At 600px+, switch .container to a CSS Grid with two columns.
+   ------------------------------------------------------------- */
+@media (min-width: 600px) {
+  .container {
+    display: grid;
+    /* Left panel takes 55% of space, right panel fills the rest */
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+    align-items: start; /* panels don't stretch to match each other */
+  }
+
+  .left-panel {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .right-panel {
+    grid-column: 2;
+    grid-row: 1;
+    /* Let the history panel fill its column height */
+    align-self: stretch;
+  }
+
+  header h1 {
+    font-size: 1.4rem;
+  }
+}
+
+/* Wider viewports — cap padding and card padding */
+@media (min-width: 1024px) {
+  .container {
+    padding: var(--space-xl) var(--space-lg);
+    gap: var(--space-xl);
+  }
+
+  #balance-section,
+  #form-section,
+  #chart-section,
+  .right-panel {
+    padding: var(--space-lg);
+  }
+}
+
+/* Very narrow viewports (320px minimum target) */
+@media (max-width: 359px) {
+  :root {
+    --card-padding: 14px;
+    --font-size-balance: 1.75rem;
+  }
+
+  .container {
+    padding: var(--space-sm);
+    gap: var(--space-sm);
+  }
+}
+
+
+/* -------------------------------------------------------------
+   12. Sort Bar — above the transaction list
+   ------------------------------------------------------------- */
+.sort-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.sort-label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#sort-order {
+  flex: 1;
+  padding: 7px 32px 7px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--input-radius);
+  font-family: var(--font-stack);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  background-color: #fafafa;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#sort-order:focus {
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+  background-color: #ffffff;
+}
+
+
+/* -------------------------------------------------------------
+   13. Header layout — title + toggle button
+   ------------------------------------------------------------- */
+header {
+  /* Override the simple centering from section 3 */
+  text-align: left;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.header-titles {
+  text-align: left;
+}
+
+/* Theme toggle button */
+#theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 7px 14px;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+  font-family: var(--font-stack);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+#theme-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* In light mode show moon, hide sun */
+#theme-toggle .icon-sun  { display: none; }
+#theme-toggle .icon-moon { display: block; }
+
+/* In dark mode show sun, hide moon */
+body.dark #theme-toggle .icon-sun  { display: block; }
+body.dark #theme-toggle .icon-moon { display: none; }
+
+
+/* -------------------------------------------------------------
+   14. Dark Mode — token overrides only
+   All component rules stay unchanged; only the CSS variables
+   are redefined on body.dark so every var() picks up the new
+   values automatically.
+   ------------------------------------------------------------- */
+body.dark {
+  /* Backgrounds */
+  --color-bg:           #0f1117;
+  --color-card:         #1c1f28;
+
+  /* Text */
+  --color-text-primary:    #e8eaf0;
+  --color-text-secondary:  #9aa0b4;
+  --color-text-muted:      #6b7280;
+
+  /* Borders */
+  --color-border:          #2e3244;
+  --color-border-focus:    #5b9cf6;
+
+  /* Primary brand (slightly lighter for contrast on dark) */
+  --color-primary:         #5b9cf6;
+  --color-primary-hover:   #4a87e0;
+
+  /* Card shadow — more subtle on dark backgrounds */
+  --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Inputs / selects need explicit background override because
+   they are hardcoded to #fafafa in the base rules */
+body.dark #item-name,
+body.dark #amount,
+body.dark #category,
+body.dark #sort-order {
+  background-color: #252836;
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+body.dark #item-name:focus,
+body.dark #amount:focus,
+body.dark #category:focus,
+body.dark #sort-order:focus {
+  background-color: #2c3040;
+}
+
+/* Transaction list rows */
+body.dark #transaction-list li {
+  background-color: #252836;
+  border-color: var(--color-border);
+}
+
+body.dark #transaction-list li:hover {
+  background-color: #2c3040;
+}
+
+/* Empty message */
+body.dark #empty-message {
+  background-color: transparent;
+}
+
+/* Scrollbar in dark mode */
+body.dark #transaction-list::-webkit-scrollbar-thumb {
+  background: #3a3f52;
+}
+
+/* Card section heading dividers */
+body.dark #balance-section h2,
+body.dark #form-section h2,
+body.dark #chart-section h2,
+body.dark .right-panel h2 {
+  border-bottom-color: #2e3244;
+}
+
+/* Header stays primary-blue; just brighten the toggle border */
+body.dark #theme-toggle {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Smooth theme transition across the whole page */
+body {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body.dark,
+body.dark #balance-section,
+body.dark #form-section,
+body.dark #chart-section,
+body.dark .right-panel {
+  transition: background-color 0.25s ease, color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+/* -------------------------------------------------------------
+   15. High Spending Highlight
+   Applied to expense transactions whose absolute amount exceeds
+   the HIGH_SPENDING_LIMIT defined in script.js.
+   Income rows are never affected.
+   ------------------------------------------------------------- */
+
+/* Subtle light-red tint on the row */
+#transaction-list li.high-spending {
+  background-color: #fff5f5;
+  border-color: #fca5a5;
+}
+
+#transaction-list li.high-spending:hover {
+  background-color: #fee2e2;
+}
+
+/* Keep the left expense accent but make it a touch stronger */
+#transaction-list li.high-spending.expense {
+  border-left: 4px solid #dc2626;
+}
+
+/* "High Spending" badge */
+.high-spending-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  padding: 2px 7px;
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+
+/* Dark-mode overrides */
+body.dark #transaction-list li.high-spending {
+  background-color: #2d1a1a;
+  border-color: #7f1d1d;
+}
+
+body.dark #transaction-list li.high-spending:hover {
+  background-color: #3b1f1f;
+}
+
+body.dark #transaction-list li.high-spending.expense {
+  border-left-color: #ef4444;
+}
+
+body.dark .high-spending-badge {
+  background-color: #3b1f1f;
+  color: #fca5a5;
+  border-color: #7f1d1d;
+}
